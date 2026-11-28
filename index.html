@@ -270,7 +270,7 @@
       document.getElementById('installBanner').classList.remove('show');
     });
 
-    // --- Workout Plan Data (Overhead Tricep Extensions on Day 1) ---
+    // --- Workout Plan Data (Core-Focused Recomp Split) ---
     const WORKOUTS = [
       {
         id: 'day1',
@@ -292,11 +292,11 @@
             anim: 'squat'
           },
           {
-            id: 'd1_e3', name: 'Overhead Tricep Extensions', unit: 'reps', target: '3 sets × 12–15 reps • Back of Arms (Wrist-Friendly)',
-            how: 'Hold a filled water jug, heavy book, or loaded backpack overhead with both hands. Keep elbows tucked close to ears, lower behind head for 3 seconds, and extend straight up.',
-            cues: ['Keep wrists completely neutral—no bodyweight load on wrists.', 'Point elbows forward and keep upper arms still.', 'Lower slowly for 3 seconds to stretch the triceps, then press up.'],
-            timers: [{ label: '3s Lowering Tempo', sec: 3 }, { label: '60s Rest', sec: 60, isRest: true }],
-            anim: 'tricep'
+            id: 'd1_e3', name: 'Heel Taps', unit: 'reps', target: '3 sets × 12–15 reps/side • Obliques & Side Core',
+            how: 'Lie on your back with knees bent and feet flat near your glutes. Lift shoulders slightly off the floor and reach side-to-side to tap each heel.',
+            cues: ['Keep lower back pressed into the floor and chin tucked slightly.', 'Crunch sideways through your obliques instead of pulling your neck.', 'Move with control and pause briefly at each heel tap.'],
+            timers: [{ label: '45s Set Pacer', sec: 45 }, { label: '60s Rest', sec: 60, isRest: true }],
+            anim: 'heeltaps'
           },
           {
             id: 'd1_e4', name: 'Dead Bugs', unit: 'reps', target: '3 sets × 10 reps/side • Deep Lower Belly',
@@ -348,11 +348,11 @@
             anim: 'sideplank'
           },
           {
-            id: 'd2_e5', name: 'Bird-Dogs', unit: 'reps', target: '3 sets × 10 reps/side • Lower Back & Stability',
-            how: 'From hands and knees, reach opposite arm forward and leg straight back without twisting hips. Hold 2s, switch.',
-            cues: ['Keep hips level like balancing a cup on your lower back.', 'Reach long through heel and fingertips.', 'Hold full extension for 2 seconds.'],
-            timers: [{ label: '2s Extension Hold', sec: 2 }, { label: '60s Rest', sec: 60, isRest: true }],
-            anim: 'birddog'
+            id: 'd2_e5', name: 'Bicycle Crunches', unit: 'reps', target: '3 sets × 12–15 reps/side • Obliques & Upper/Lower Abs',
+            how: 'Lie on your back with fingertips lightly behind your head. Extend one leg straight while bringing the opposite knee toward your chest and rotating your shoulder across.',
+            cues: ['Keep your lower back pressed into the floor.', 'Rotate through your ribcage and shoulders—do not pull on your neck.', 'Move slowly and extend the straight leg low without touching the floor.'],
+            timers: [{ label: '45s Set Pacer', sec: 45 }, { label: '60s Rest', sec: 60, isRest: true }],
+            anim: 'bicycle'
           }
         ]
       },
@@ -362,11 +362,11 @@
         title: 'Day 3: Endurance & Core Stability',
         exercises: [
           {
-            id: 'd3_e1', name: 'Wall Sit', unit: 'sec', target: '3 sets × 30–45 sec • Quads & Legs',
-            how: 'Back flat against wall, slide down until thighs are parallel to floor (90-degree knees), weight in heels, hold.',
-            cues: ['Keep lower back pressed against the wall.', 'Do not rest hands on your thighs.', 'Keep weight evenly in both heels.'],
-            timers: [{ label: '30s Hold', sec: 30 }, { label: '35s Hold', sec: 35 }, { label: '45s Hold', sec: 45 }],
-            anim: 'wallsit'
+            id: 'd3_e1', name: 'Flutter Kicks', unit: 'sec', target: '3 sets × 30–40 sec • Lower Abs & Hip Endurance',
+            how: 'Lie on your back with hands tucked under your lower glutes and lower back pressed flat. Lift both legs slightly off the floor and alternate small, controlled up-and-down kicks.',
+            cues: ['Press your lower back firmly into the floor the entire set.', 'Keep legs straight with toes pointed and small, steady kicks.', 'Raise your legs slightly higher if your lower back starts to arch.'],
+            timers: [{ label: '30s Set', sec: 30 }, { label: '35s Set', sec: 35 }, { label: '40s Set', sec: 40 }],
+            anim: 'flutter'
           },
           {
             id: 'd3_e2', name: 'Push-Up to Shoulder Tap', unit: 'reps', target: '3 sets × 8–10 reps • Arms & Anti-Rotation Core',
@@ -376,11 +376,11 @@
             anim: 'pushup'
           },
           {
-            id: 'd3_e3', name: 'Calf Raises', unit: 'reps', target: '3 sets × 15–20 reps • Lower Legs',
-            how: 'Stand near a wall for light balance. Rise high onto the balls of your feet, pause 1s at top, lower slowly.',
-            cues: ['Press straight up through the big toe mound.', 'Pause for a full second at peak height.', 'Lower heels all the way down slowly.'],
-            timers: [{ label: '1s Top Pause', sec: 1 }, { label: '60s Rest', sec: 60, isRest: true }],
-            anim: 'calf'
+            id: 'd3_e3', name: 'Reverse Crunches', unit: 'reps', target: '3 sets × 12–15 reps • Lower Abs & Deep Core',
+            how: 'Lie on your back with arms flat at your sides and knees bent at 90 degrees. Curl your knees toward your chest, lifting your hips slightly off the floor, then lower slowly.',
+            cues: ['Use your lower abs to curl your hips off the mat—avoid swinging.', 'Keep knees bent at roughly 90 degrees throughout.', 'Lower your hips back down slowly with a 2-second control.'],
+            timers: [{ label: '45s Set Pacer', sec: 45 }, { label: '60s Rest', sec: 60, isRest: true }],
+            anim: 'revcrunch'
           },
           {
             id: 'd3_e4', name: 'Lying Leg Raises', unit: 'reps', target: '3 sets × 10–12 reps • Lower Abs',
@@ -714,40 +714,31 @@
         phase = ph;
       }
 
-      // 3. Overhead Tricep Extensions (Wrist-Friendly, 3s lower)
+      // 3. Heel Taps (Alternating oblique reach)
       else if (exId === 'd1_e3') {
-        let t, ph;
-        if (p < 0.58) { t = ease(p / 0.58); ph = 'LOWER BEHIND HEAD (3s)'; }
-        else if (p < 0.68) { t = 1; ph = 'DEEP TRICEP STRETCH'; }
-        else { t = 1 - ease((p - 0.68) / 0.32); ph = 'EXTEND OVERHEAD'; }
+        const isFirst = p < 0.5;
+        const sub = isFirst ? p * 2 : (p - 0.5) * 2;
+        const t = sub < 0.5 ? ease(sub * 2) : 1 - ease((sub - 0.5) * 2);
+        phase = isFirst ? 'CRUNCH & TAP RIGHT HEEL' : 'CRUNCH & TAP LEFT HEEL';
 
-        const ankleN = pt(138, 174), footN = pt(154, 176);
-        const ankleF = pt(128, 174), footF = pt(144, 176);
-        const kneeN = pt(138, 136), kneeF = pt(128, 136);
-        const hip = pt(134, 100);
-        const shoulder = pt(134, 56);
-        const head = pt(138, 38);
-        // Upper arms stay locked vertically next to ears
-        const elbowN = pt(130, 24);
-        const elbowF = pt(138, 24);
-        // Forearms hinge behind head from straight up to behind upper back
-        const ang = lerp(-Math.PI / 2, -Math.PI * 1.18, t);
-        const foreLen = 28;
-        const wristN = pt(elbowN.x + Math.cos(ang) * foreLen, elbowN.y + Math.sin(ang) * foreLen);
-        const wristF = pt(elbowF.x + Math.cos(ang) * foreLen, elbowF.y + Math.sin(ang) * foreLen);
+        const hip = pt(144, 170);
+        const kneeN = pt(180, 128), ankleN = pt(202, 174), footN = pt(218, 176);
+        const kneeF = pt(174, 130), ankleF = pt(194, 174), footF = pt(210, 176);
+        const shoulder = lerpPt(pt(76, 152), pt(84, 148), t);
+        const head = lerpPt(pt(54, 136), pt(62, 132), t);
 
-        // Household weight / water jug held in both hands
-        const wCenter = lerpPt(wristN, wristF, 0.5);
-        const weight = `<g transform="translate(${wCenter.x.toFixed(1)},${wCenter.y.toFixed(1)}) rotate(${(t * -90).toFixed(1)})">
-          <rect x="-11" y="-8" width="22" height="16" rx="4" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-          <line x1="-5" y1="0" x2="5" y2="0" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
-        </g>`;
+        const tN = isFirst ? t : 0;
+        const tF = isFirst ? 0 : t;
+
+        const elbowN = lerpPt(pt(110, 162), pt(142, 166), tN);
+        const wristN = lerpPt(pt(146, 168), pt(196, 174), tN);
+        const elbowF = lerpPt(pt(112, 160), pt(138, 164), tF);
+        const wristF = lerpPt(pt(144, 166), pt(190, 174), tF);
 
         svg = floorMat(180) + drawSkeleton(
           { head, shoulder, hip, kneeN, kneeF, ankleN, ankleF, footN, footF, elbowN, wristN, elbowF, wristF },
-          { armNGlow: true, armFGlow: true, glows: [{ p: lerpPt(shoulder, elbowN, 0.5), r: 15, i: 0.4 + 0.6 * t }] }
-        ) + weight;
-        phase = ph;
+          { torsoGlow: true, glows: [{ p: lerpPt(shoulder, hip, 0.55), r: 18, i: 0.4 + 0.6 * t }] }
+        );
       }
 
       // 4. Dead Bugs (Alternating opposite arm & leg)
@@ -894,52 +885,65 @@
         );
       }
 
-      // 10. Bird-Dogs (Alternating opposite reach + 2s hold)
+      // 10. Bicycle Crunches (Alternating elbow-to-opposite-knee twist)
       else if (exId === 'd2_e5') {
         const isFirst = p < 0.5;
         const sub = isFirst ? p * 2 : (p - 0.5) * 2;
-        const t = sub < 0.3 ? ease(sub / 0.3) : (sub < 0.7 ? 1 : 1 - ease((sub - 0.7) / 0.3));
-        phase = sub < 0.3 ? 'REACH OPPOSITE ARM & LEG' : (sub < 0.7 ? 'HOLD LEVEL HIPS (2s)' : 'RETURN UNDER CONTROL');
+        const t = sub < 0.5 ? ease(sub * 2) : 1 - ease((sub - 0.5) * 2);
+        phase = isFirst ? 'ROTATE RIGHT ELBOW TO LEFT KNEE' : 'ROTATE LEFT ELBOW TO RIGHT KNEE';
 
-        const head = pt(80, 96);
-        const shoulder = pt(102, 108);
-        const hip = pt(168, 108);
+        const hip = pt(146, 170);
+        const shoulder = lerpPt(pt(80, 154), pt(90, 144), t);
+        const head = lerpPt(pt(58, 138), pt(68, 128), t);
 
         const tN = isFirst ? t : 0;
         const tF = isFirst ? 0 : t;
 
-        const elbowN = lerpPt(pt(102, 142), pt(68, 104), tN);
-        const wristN = lerpPt(pt(102, 174), pt(34, 102), tN);
-        const elbowF = lerpPt(pt(108, 142), pt(74, 104), tF);
-        const wristF = lerpPt(pt(108, 174), pt(40, 102), tF);
+        // Hands lightly behind head, alternating elbow reaches forward
+        const elbowN = lerpPt(pt(72, 126), pt(106, 124), tN);
+        const wristN = pt(head.x + 2, head.y - 4);
+        const elbowF = lerpPt(pt(78, 126), pt(110, 124), tF);
+        const wristF = pt(head.x + 6, head.y - 4);
 
-        const kneeF = lerpPt(pt(166, 172), pt(208, 108), tN);
-        const ankleF = lerpPt(pt(194, 174), pt(246, 108), tN);
-        const kneeN = lerpPt(pt(160, 172), pt(204, 110), tF);
-        const ankleN = lerpPt(pt(188, 174), pt(242, 110), tF);
+        // Opposite leg tucks in while other extends low
+        const kneeF = lerpPt(pt(164, 142), pt(124, 128), tN);
+        const ankleF = lerpPt(pt(196, 146), pt(156, 146), tN);
+        const kneeN = lerpPt(pt(164, 142), pt(192, 160), tN);
+        const ankleN = lerpPt(pt(196, 146), pt(234, 162), tN);
+
+        const kneeN2 = lerpPt(kneeN, pt(124, 128), tF);
+        const ankleN2 = lerpPt(ankleN, pt(156, 146), tF);
+        const kneeF2 = lerpPt(kneeF, pt(192, 160), tF);
+        const ankleF2 = lerpPt(ankleF, pt(234, 162), tF);
 
         svg = floorMat(180) + drawSkeleton(
-          { head, shoulder, hip, kneeN, kneeF, ankleN, ankleF, elbowN, wristN, elbowF, wristF },
-          { torsoGlow: true, glows: [{ p: lerpPt(shoulder, hip, 0.55), r: 17, i: 0.3 + 0.7 * t }] }
+          { head, shoulder, hip, kneeN: kneeN2, kneeF: kneeF2, ankleN: ankleN2, ankleF: ankleF2, elbowN, wristN, elbowF, wristF },
+          { torsoGlow: true, glows: [{ p: lerpPt(shoulder, hip, 0.55), r: 19, i: 0.4 + 0.6 * t }] }
         );
       }
 
-      // 11. Wall Sit (90-degree isometric hold)
+      // 11. Flutter Kicks (Alternating low straight-leg kicks)
       else if (exId === 'd3_e1') {
-        const pulse = ease(p < 0.5 ? p * 2 : (1 - p) * 2);
-        phase = p < 0.5 ? 'BACK FLAT • 90° KNEES' : 'WEIGHT IN HEELS • HOLD';
+        const wave = Math.sin(p * Math.PI * 6); // 3 smooth kick cycles per loop
+        const tN = (wave + 1) / 2;
+        const tF = 1 - tN;
+        phase = p < 0.5 ? 'SMALL STEADY KICKS' : 'PRESS LOWER BACK FLAT';
 
-        const wall = `<rect x="74" y="18" width="14" height="162" rx="2" fill="#334155" stroke="#64748b" stroke-width="2"/>`;
-        const head = pt(102, 54);
-        const shoulder = pt(98, 74);
-        const hip = pt(98, 126);
-        const kneeN = pt(154, 126);
-        const ankleN = pt(154, 174), footN = pt(172, 176);
-        const elbowN = pt(102, 106), wristN = pt(122, 102);
+        const head = pt(50, 162);
+        const shoulder = pt(76, 168);
+        const hip = pt(146, 170);
+        const elbowN = pt(106, 174), wristN = pt(140, 174);
 
-        svg = floorMat(180) + wall + drawSkeleton(
-          { head, shoulder, hip, kneeN, kneeF: pt(kneeN.x - 6, kneeN.y + 2), ankleN, ankleF: pt(ankleN.x - 6, ankleN.y), footN, elbowN, wristN },
-          { legNGlow: true, legFGlow: true, glows: [{ p: lerpPt(hip, kneeN, 0.55), r: 19, i: 0.4 + 0.6 * pulse }] }
+        const angN = lerp(-0.10, -0.52, tN);
+        const angF = lerp(-0.10, -0.52, tF);
+        const kneeN = pt(hip.x + Math.cos(angN) * 44, hip.y + Math.sin(angN) * 44);
+        const ankleN = pt(hip.x + Math.cos(angN) * 86, hip.y + Math.sin(angN) * 86);
+        const kneeF = pt(hip.x + Math.cos(angF) * 44, hip.y + Math.sin(angF) * 44);
+        const ankleF = pt(hip.x + Math.cos(angF) * 86, hip.y + Math.sin(angF) * 86);
+
+        svg = floorMat(180) + drawSkeleton(
+          { head, shoulder, hip, kneeN, kneeF, ankleN, ankleF, elbowN, wristN },
+          { torsoGlow: true, glows: [{ p: lerpPt(shoulder, hip, 0.72), r: 19, i: 0.5 + 0.4 * Math.abs(wave) }] }
         );
       }
 
@@ -982,27 +986,23 @@
         );
       }
 
-      // 13. Calf Raises (Rise high + 1s top pause)
+      // 13. Reverse Crunches (Curl knees & lift hips off mat)
       else if (exId === 'd3_e3') {
         let t, ph;
-        if (p < 0.35) { t = ease(p / 0.35); ph = 'RISE ONTO TOES'; }
-        else if (p < 0.6) { t = 1; ph = 'PAUSE AT TOP (1s)'; }
-        else { t = 1 - ease((p - 0.6) / 0.4); ph = 'LOWER HEELS SLOWLY'; }
+        if (p < 0.35) { t = ease(p / 0.35); ph = 'CURL HIPS UP'; }
+        else if (p < 0.55) { t = 1; ph = 'SQUEEZE LOWER ABS'; }
+        else { t = 1 - ease((p - 0.55) / 0.45); ph = 'LOWER HIPS SLOWLY'; }
 
-        const lift = t * 18;
-        const wall = `<rect x="192" y="24" width="12" height="156" rx="2" fill="#334155" stroke="#64748b" stroke-width="2"/>`;
-        const footN = pt(148, 176);
-        const ankleN = pt(132, 174 - lift);
-        const kneeN = pt(134, 134 - lift);
-        const hip = pt(134, 96 - lift);
-        const shoulder = pt(136, 48 - lift);
-        const head = pt(138, 29 - lift);
-        const elbowN = pt(164, 62 - lift);
-        const wristN = pt(192, 62 - lift * 0.5);
+        const head = pt(50, 162);
+        const shoulder = pt(76, 168);
+        const hip = lerpPt(pt(148, 170), pt(134, 146), t);
+        const kneeN = lerpPt(pt(174, 132), pt(114, 114), t);
+        const ankleN = lerpPt(pt(208, 148), pt(148, 126), t);
+        const elbowN = pt(106, 174), wristN = pt(138, 174);
 
-        svg = floorMat(180) + wall + drawSkeleton(
-          { head, shoulder, hip, kneeN, kneeF: pt(kneeN.x - 8, kneeN.y), ankleN, ankleF: pt(ankleN.x - 8, ankleN.y), footN, footF: pt(footN.x - 8, footN.y), elbowN, wristN },
-          { calfGlow: t > 0.25, glows: [{ p: lerpPt(kneeN, ankleN, 0.55), r: 16, i: t }] }
+        svg = floorMat(180) + drawSkeleton(
+          { head, shoulder, hip, kneeN, kneeF: pt(kneeN.x + 5, kneeN.y + 3), ankleN, ankleF: pt(ankleN.x + 5, ankleN.y + 3), elbowN, wristN },
+          { torsoGlow: true, glows: [{ p: lerpPt(shoulder, hip, 0.75), r: 19, i: 0.4 + 0.6 * t }] }
         );
         phase = ph;
       }
@@ -1173,10 +1173,10 @@
       const now = Date.now();
       const dayMs = 86400000;
       return [
-        { id: 's1', dayIdx: 0, title: WORKOUTS[0].title, date: '3 wks ago', ts: now - 21 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [8,8,8] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [12,12,12] }, { id: 'd1_e3', name: 'Overhead Tricep Extensions', unit: 'reps', sets: [12,12,12] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [30,30,30] }] },
-        { id: 's2', dayIdx: 0, title: WORKOUTS[0].title, date: '2 wks ago', ts: now - 14 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [10,9,9] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [14,13,13] }, { id: 'd1_e3', name: 'Overhead Tricep Extensions', unit: 'reps', sets: [13,13,12] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [35,35,30] }] },
-        { id: 's3', dayIdx: 0, title: WORKOUTS[0].title, date: '1 wk ago', ts: now - 7 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [11,10,10] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [15,14,14] }, { id: 'd1_e3', name: 'Overhead Tricep Extensions', unit: 'reps', sets: [14,14,13] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [40,40,35] }] },
-        { id: 's4', dayIdx: 0, title: WORKOUTS[0].title, date: 'Recent', ts: now - 2 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [12,12,11] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [15,15,15] }, { id: 'd1_e3', name: 'Overhead Tricep Extensions', unit: 'reps', sets: [15,15,14] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [45,45,40] }] }
+        { id: 's1', dayIdx: 0, title: WORKOUTS[0].title, date: '3 wks ago', ts: now - 21 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [8,8,8] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [12,12,12] }, { id: 'd1_e3', name: 'Heel Taps', unit: 'reps', sets: [12,12,12] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [30,30,30] }] },
+        { id: 's2', dayIdx: 0, title: WORKOUTS[0].title, date: '2 wks ago', ts: now - 14 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [10,9,9] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [14,13,13] }, { id: 'd1_e3', name: 'Heel Taps', unit: 'reps', sets: [13,13,12] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [35,35,30] }] },
+        { id: 's3', dayIdx: 0, title: WORKOUTS[0].title, date: '1 wk ago', ts: now - 7 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [11,10,10] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [15,14,14] }, { id: 'd1_e3', name: 'Heel Taps', unit: 'reps', sets: [14,14,13] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [40,40,35] }] },
+        { id: 's4', dayIdx: 0, title: WORKOUTS[0].title, date: 'Recent', ts: now - 2 * dayMs, exercises: [{ id: 'd1_e1', name: 'Incline Push-Ups', unit: 'reps', sets: [12,12,11] }, { id: 'd1_e2', name: 'Bodyweight Squats', unit: 'reps', sets: [15,15,15] }, { id: 'd1_e3', name: 'Heel Taps', unit: 'reps', sets: [15,15,14] }, { id: 'd1_e5', name: 'Forearm Plank', unit: 'sec', sets: [45,45,40] }] }
       ];
     }
 
